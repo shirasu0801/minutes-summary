@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>議事録テンプレート作成&要約レビュー</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>議事録テンプレート作成&要約レビュー</h1>
+        </header>
+
+        <main>
+            <div class="template-selector">
+                <label for="template-type">会議種別を選択:</label>
+                <select id="template-type">
+                    <option value="">選択してください</option>
+                </select>
+                <button id="load-template-btn" class="btn btn-primary">テンプレートを読み込む</button>
+            </div>
+
+            <div class="editor-section">
+                <div class="editor-header">
+                    <h2>議事録エディタ</h2>
+                    <div class="editor-actions">
+                        <button id="summarize-btn" class="btn btn-secondary">AI要約</button>
+                        <button id="save-btn" class="btn btn-secondary">保存</button>
+                        <button id="download-btn" class="btn btn-primary">ダウンロード</button>
+                    </div>
+                </div>
+                <textarea id="editor" placeholder="テンプレートを選択してから議事録を記入してください..."></textarea>
+            </div>
+
+            <div class="summary-section" id="summary-section" style="display: none;">
+                <h2>AI要約結果</h2>
+                <div id="summary-content" class="summary-content"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
